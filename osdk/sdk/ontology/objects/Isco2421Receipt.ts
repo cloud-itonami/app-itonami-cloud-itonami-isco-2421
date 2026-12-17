@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EngagementRecord } from './EngagementRecord.js';
-import type { OperationProposal } from './OperationProposal.js';
+import type { Isco2421SchemeEntry } from './Isco2421SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AnalysisPhase {
+export namespace Isco2421Receipt {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enteredAt'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isHumanApprovalRequired'
-    | 'phaseId'
-    | 'phaseName'
-    | 'sequenceOrder'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly engagement: $SingleLinkAccessor<EngagementRecord>;
-    readonly proposals: OperationProposal.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2421SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,18 +58,6 @@ export namespace AnalysisPhase {
     /**
      *   property status: active
      *
-     *   display name: 'EnteredAt'
-     */
-    readonly enteredAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -83,27 +70,39 @@ export namespace AnalysisPhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsHumanApprovalRequired'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isHumanApprovalRequired: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'ReceiptId'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SequenceOrder'
+     *   display name: 'RootCid'
      */
-    readonly sequenceOrder: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace AnalysisPhase {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AnalysisPhase, AnalysisPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2421Receipt, Isco2421Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AnalysisPhase.Props = keyof AnalysisPhase.Props,
-  > = $Osdk.Instance<AnalysisPhase, OPTIONS, K>;
+    K extends keyof Isco2421Receipt.Props = keyof Isco2421Receipt.Props,
+  > = $Osdk.Instance<Isco2421Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AnalysisPhase.Props = keyof AnalysisPhase.Props,
+    K extends keyof Isco2421Receipt.Props = keyof Isco2421Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AnalysisPhase extends $ObjectTypeDefinition {
+export interface Isco2421Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AnalysisPhase';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2421Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AnalysisPhase.ObjectSet;
-    props: AnalysisPhase.Props;
-    linksType: AnalysisPhase.Links;
-    strictProps: AnalysisPhase.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'AnalysisPhase';
-    description: 'A discrete phase in the cognitive pipeline (intake, advise, govern, decide, commit/hold) as modeled in the langgraph StateGraph.';
-    displayName: 'Analysis Phase';
+    objectSet: Isco2421Receipt.ObjectSet;
+    props: Isco2421Receipt.Props;
+    linksType: Isco2421Receipt.Links;
+    strictProps: Isco2421Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2421Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2421.';
+    displayName: 'ISCO-2421 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface AnalysisPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      engagement: $ObjectMetadata.Link<EngagementRecord, false>;
-      proposals: $ObjectMetadata.Link<OperationProposal, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco2421SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,18 +193,6 @@ export interface AnalysisPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnteredAt'
-       */
-      enteredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,27 +205,39 @@ export interface AnalysisPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHumanApprovalRequired'
+       *   display name: 'OntologyVerificationState'
        */
-      isHumanApprovalRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'ReceiptId'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SequenceOrder'
+       *   display name: 'RootCid'
        */
-      sequenceOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface AnalysisPhase extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AnalysisPhase';
+    rid: 'ri.Isco2421Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AnalysisPhase = {
+export const Isco2421Receipt = {
   type: 'object',
-  apiName: 'AnalysisPhase',
+  apiName: 'Isco2421Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AnalysisPhase',
+    rid: 'ri.Isco2421Receipt',
   },
-} satisfies AnalysisPhase & { internalDoNotUseMetadata: { rid: string } } as AnalysisPhase;
+} satisfies Isco2421Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2421Receipt;
